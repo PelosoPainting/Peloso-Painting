@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peloso Painting | Ottawa & Surrounding Areas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0d0d0d;
+      --white: #f5f4f0;
+      --cream: #ede9e0;
+      --gold: #c8a96e;
+      --gray: #6b6b6b;
+      --light-gray: #e0ddd7;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(245,244,240,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--light-gray);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--black);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--black);
+      color: var(--white) !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 2px;
+    }
+
+    .nav-cta:hover { background: var(--gold); color: var(--black) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 70px;
+    }
+
+    .hero-left {
+      background: var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8% 8% 8% 10%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,169,110,0.15) 0%, transparent 70%);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.05;
+      color: var(--white);
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: rgba(245,244,240,0.6);
+      max-width: 380px;
+      margin-bottom: 3rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--black);
+      text-decoration: none;
+      padding: 1rem 2.2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.25s;
+      align-self: flex-start;
+    }
+
+    .btn-primary:hover {
+      background: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    .hero-right {
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Paint stroke decorative element */
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, transparent 30%, rgba(200,169,110,0.08) 50%, transparent 70%),
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 40px,
+          rgba(200,169,110,0.04) 40px,
+          rgba(200,169,110,0.04) 41px
+        );
+    }
+
+    .hero-graphic {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    .hero-graphic .big-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(6rem, 12vw, 11rem);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--black);
+      opacity: 0.07;
+      display: block;
+      margin-bottom: -2rem;
+    }
+
+    .hero-badge {
+      background: var(--black);
+      color: var(--white);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 3rem;
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .hero-badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .hero-badge-text {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245,244,240,0.6);
+      margin-top: 0.4rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--black);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    /* ── SERVICES ── */
+    .section {
+      padding: 6rem 10%;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--gray);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 540px;
+      margin-bottom: 3.5rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5px;
+      background: var(--light-gray);
+      border: 1.5px solid var(--light-gray);
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 2.5rem;
+      transition: background 0.25s;
+      cursor: default;
+    }
+
+    .service-card:hover { background: var(--cream); }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--black);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-icon svg { width: 22px; height: 22px; stroke: var(--gold); fill: none; stroke-width: 1.8; }
+
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--gray);
+    }
+
+    /* ── WHY US ── */
+    .why-section {
+      background: var(--black);
+      padding: 6rem 10%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .why-section .section-title { color: var(--white); }
+    .why-section .section-eyebrow { color: var(--gold); }
+    .why-section .section-sub { color: rgba(245,244,240,0.55); }
+
+    .why-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .why-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .why-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .why-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--gold);
+      min-width: 2rem;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .why-text h4 {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+
+    .why-text p {
+      font-size: 0.85rem;
+      color: rgba(245,244,240,0.5);
+      line-height: 1.6;
+    }
+
+    /* ── QUOTE CTA ── */
+    .cta-section {
+      background: var(--cream);
+      padding: 6rem 10%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: 'QUOTE';
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-size: 18vw;
+      font-weight: 900;
+      color: var(--black);
+      opacity: 0.04;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .cta-section .section-title { margin-bottom: 1rem; }
+    .cta-section .section-sub { margin: 0 auto 2.5rem; }
+
+    .btn-dark {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      text-decoration: none;
+      padding: 1.1rem 2.8rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+
+    .btn-dark:hover {
+      background: var(--gold);
+      color: var(--black);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+    }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      padding: 5rem 10%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-info p {
+      color: var(--gray);
+      margin-bottom: 2.5rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-item-icon {
+      width: 38px; height: 38px;
+      background: var(--cream);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-item-icon svg { width: 17px; height: 17px; stroke: var(--gold); fill: none; stroke-width: 1.8; }
+
+    .contact-item a, .contact-item span {
+      font-size: 0.95rem;
+      color: var(--black);
+      text-decoration: none;
+      font-weight: 400;
+    }
+
+    .contact-item a:hover { color: var(--gold); }
+
+    .contact-quote-box {
+      background: var(--black);
+      padding: 3rem;
+      border-radius: 4px;
+    }
+
+    .contact-quote-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-quote-box p {
+      color: rgba(245,244,240,0.5);
+      font-size: 0.88rem;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--black);
+      text-decoration: none;
+      padding: 1rem 2.2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+
+    .btn-gold:hover { background: var(--white); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      color: rgba(245,244,240,0.4);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-left > * {
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .hero-left .hero-eyebrow { animation-delay: 0.1s; }
+    .hero-left .hero-title   { animation-delay: 0.22s; }
+    .hero-left .hero-subtitle{ animation-delay: 0.34s; }
+    .hero-left .btn-primary  { animation-delay: 0.46s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { min-height: 320px; }
+      .why-section { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-section { grid-template-columns: 1fr; gap: 3rem; }
+      .nav-links { display: none; }
+      .section { padding: 4rem 6%; }
+      .why-section { padding: 4rem 6%; }
+      .cta-section { padding: 4rem 6%; }
+      .contact-section { padding: 4rem 6%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Peloso Painting<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdj-3MVfG4zFDIDqGI-S2mPR0xy9Opatls-RkopOFs9SeEGNA/viewform?usp=header" class="nav-cta" target="_blank">Get a Quote</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Ottawa & Surrounding Areas</p>
+      <h1 class="hero-title">Walls that<br><em>speak for</em><br>themselves.</h1>
+      <p class="hero-subtitle">Professional residential interior painting done right — clean lines, quality finishes, and zero mess left behind.</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdj-3MVfG4zFDIDqGI-S2mPR0xy9Opatls-RkopOFs9SeEGNA/viewform?usp=header" class="btn-primary" target="_blank">Get Your Free Quote →</a>
+    </div>
+    <div class="hero-right">
+      <div class="hero-graphic">
+        <span class="big-num">PP</span>
+        <div class="hero-badge">
+          <span class="hero-badge-num">100%</span>
+          <span class="hero-badge-text">Satisfaction Guaranteed</span>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">Free</span>
+            <span class="stat-label">Estimates</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">Local</span>
+            <span class="stat-label">Ottawa-Based</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">Fast</span>
+            <span class="stat-label">Turnaround</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <p class="section-eyebrow">What We Do</p>
+    <h2 class="section-title">Interior painting,<br>done properly.</h2>
+    <p class="section-sub">We handle every room in your home with care, precision, and professional-grade materials built to last.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Living Rooms & Bedrooms</h3>
+        <p>Smooth, even coverage on walls and ceilings. We protect your floors and furniture — every time.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8"/></svg>
+        </div>
+        <h3>Trim, Doors & Ceilings</h3>
+        <p>Sharp edges and clean lines that make the whole room look finished and polished.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M2 20h20M6 20V10l6-7 6 7v10"/></svg>
+        </div>
+        <h3>Full Home Repaints</h3>
+        <p>Transforming your entire home inside? We coordinate room-by-room for a seamless result.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3>Touch-Ups & Repairs</h3>
+        <p>Scuffs, holes, faded walls — we match existing colours and make problem spots disappear.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-section" id="why">
+    <div>
+      <p class="section-eyebrow">Why Peloso</p>
+      <h2 class="section-title">The standard every job is held to.</h2>
+      <p class="section-sub">We treat your home like our own — that means respectful, reliable, and ready when we say we will be.</p>
+    </div>
+    <ul class="why-list">
+      <li class="why-item">
+        <span class="why-num">01</span>
+        <div class="why-text">
+          <h4>Free, No-Pressure Quotes</h4>
+          <p>Get a clear, itemized quote with no surprises. You decide — no follow-up pressure.</p>
+        </div>
+      </li>
+      <li class="why-item">
+        <span class="why-num">02</span>
+        <div class="why-text">
+          <h4>Thorough Prep Work</h4>
+          <p>We tape, cover, and protect everything before a drop of paint opens. Clean finish, clean exit.</p>
+        </div>
+      </li>
+      <li class="why-item">
+        <span class="why-num">03</span>
+        <div class="why-text">
+          <h4>Quality Materials Only</h4>
+          <p>We use premium paints that go on smooth, cover well, and last for years without fading.</p>
+        </div>
+      </li>
+      <li class="why-item">
+        <span class="why-num">04</span>
+        <div class="why-text">
+          <h4>Local Ottawa Business</h4>
+          <p>We live and work in this community. Our reputation is built one room at a time.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <p class="section-eyebrow">Ready to Get Started?</p>
+    <h2 class="section-title">Your free quote takes<br>less than 60 seconds.</h2>
+    <p class="section-sub">Fill out our quick form and we'll follow up to schedule a time that works for you — no commitment required.</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdj-3MVfG4zFDIDqGI-S2mPR0xy9Opatls-RkopOFs9SeEGNA/viewform?usp=header" class="btn-dark" target="_blank">Request a Free Quote →</a>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-info">
+      <h2>Get in Touch</h2>
+      <p>Prefer to talk? Call or email us directly. We're happy to answer any questions before you book.</p>
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11l-1.27 1.27a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <a href="tel:6139811466">613-981-1466</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <a href="mailto:pelosopainting@yahoo.com">pelosopainting@yahoo.com</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <span>Ottawa & Surrounding Areas</span>
+      </div>
+    </div>
+    <div class="contact-quote-box">
+      <h3>Book Your Free Quote Online</h3>
+      <p>Takes under a minute. We'll reach out within 24 hours to confirm details and schedule a walkthrough.</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdj-3MVfG4zFDIDqGI-S2mPR0xy9Opatls-RkopOFs9SeEGNA/viewform?usp=header" class="btn-gold" target="_blank">Fill Out the Quote Form →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 <span>Peloso Painting</span> · Ottawa & Surrounding Areas · <a href="tel:6139811466" style="color:inherit;">613-981-1466</a></p>
+  </footer>
+
+</body>
+</html>
